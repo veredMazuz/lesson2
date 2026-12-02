@@ -19,4 +19,17 @@ return `<div>
 <p>💰 ${book.price} ש"ח</p>
 </div>`
 }
-document.body.innerHTML= bookCard(book)
+
+
+function createBook(title, author, pages, price = 50){
+
+return{title:title,author:author ,pages:pages ,price:price}
+}
+
+const b2=createBook("the boy", "rachel" , 59)
+console.log(b2)
+
+document.body.innerHTML = `<div style="display:flex; gap:20px">
+${bookCard(book)}
+$${bookCard(b2)}
+</div>`;
