@@ -29,7 +29,36 @@ return{title:title,author:author ,pages:pages ,price:price}
 const b2=createBook("the boy", "rachel" , 59)
 console.log(b2)
 
-document.body.innerHTML = `<div style="display:flex; gap:20px">
-${bookCard(book)}
-$${bookCard(b2)}
+
+
+function discount(b, percent){
+    return(b.price= b.price -(b.price*percent/100))
+}
+
+function addOne(n){
+    return n + 1;
+}
+
+let x = 5;
+addOne(x);
+console.log(x);
+function giveDiscount() {
+    discount(book, 20);
+
+    document.body.innerHTML = `
+    <button onclick="giveDiscount()">הנחה של 20%</button>
+
+    <div style="display:flex; gap:20px">
+        ${bookCard(book)}
+        ${bookCard(b2)}
+    </div>`;
+}
+
+
+document.body.innerHTML = `
+<button onclick="giveDiscount()">הנחה של 20%</button>
+
+<div style="display:flex; gap:20px">
+    ${bookCard(book)}
+    ${bookCard(b2)}
 </div>`;
